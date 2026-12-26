@@ -21,7 +21,6 @@ export default async function BlogPage() {
 
   const papers = posts.filter(p => p.kind === 'paper');
   const articles = posts.filter(p => p.kind === 'article');
-  const archive = posts.filter(p => p.kind === 'archive');
 
   return (
     <div className={styles.container}>
@@ -79,24 +78,7 @@ export default async function BlogPage() {
         </section>
       )}
 
-      {archive.length > 0 && (
-        <section>
-          <h2>Archive</h2>
-          <p>Earlier writing retained with editorial context.</p>
-          <ul className={styles.list}>
-            {archive.map(post => (
-              <li key={post.slug} className={styles.item}>
-                <Link href={`/blog/${post.slug}`} className={styles.link}>
-                  <span className={styles.title}>{post.title}</span>
-                  {!post.published && <span className={styles.badge}>Draft preview</span>}
-                  {post.published && post.status && <span className={styles.badge}>{post.status}</span>}
-                  <time className={styles.date} dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+
     </div>
   );
 }

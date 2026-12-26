@@ -83,7 +83,7 @@ async function getLocalPosts(slug?: string): Promise<WritingPost[]> {
 export const guideSlug = 'android-activity-lifecycle-the-complete-guide-i-wish-i-had';
 
 export function isReviewedWriting(post: WritingPost): boolean {
-  return post.kind !== 'archive' || post.slug === guideSlug;
+  return post.kind !== 'archive';
 }
 const guideFile = path.join(process.cwd(), 'content', 'blog', 'android-activity-lifecycle-complete-guide.mdx');
 
@@ -112,14 +112,8 @@ function archive(post: BlogPost | null): WritingPost | null {
 }
 
 export async function getWritingPosts(): Promise<WritingPost[]> {
-  const [local, legacy, guide] = await Promise.all([getLocalPosts(), db.blog.getAll().catch(() => []), archiveGuide()]);
-  const merged = new Map(local.map(post => [post.slug, post]));
-  if (guide && !legacy.some(post => post.slug === guideSlug)) merged.set(guide.slug, guide);
-  for (const record of legacy) {
-    const post = archive(record);
-    if (post) merged.set(post.slug, post);
-  }
-  return Array.from(merged.values()).filter(isReviewedWriting).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
+  const local = await getLocalPosts();
+  return local.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 }
 
 export async function getWritingPost(slug: string): Promise<WritingPost | null> {

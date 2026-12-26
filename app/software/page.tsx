@@ -35,9 +35,8 @@ export default function SoftwarePage() {
 
         <section className={styles.entry} id="writing">
           <h2>Technical writing</h2>
-          <p>My Android lifecycle guide starts with a deceptively simple question: what happens when you rotate the screen?</p>
-          <Link href="/blog/android-activity-lifecycle-the-complete-guide-i-wish-i-had">Read the archived Android lifecycle guide</Link>
-          <p><Link href="/blog">Browse all writing</Link></p>
+          <p>Notes on the questions behind my work, the experiments I run, and what the evidence tells me.</p>
+          <Link href="/blog">Explore the writing</Link>
         </section>
         <aside className={styles.entry} id="life-notes">
           <h2>Away from the keyboard</h2>

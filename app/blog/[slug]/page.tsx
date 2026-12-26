@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps) {
     ...(isDraft ? {} : {
       alternates: { canonical: `https://musafir.codes/blog/${post.slug}` }
     }),
-    // Drafts and unreviewed legacy archives are excluded from indexing.
+    // Drafts and all legacy archives are excluded from indexing.
     ...(isDraft ? { robots: { index: false, follow: false } } :
       !isReviewedWriting(post) ? { robots: { index: false, follow: true } } : {})
   };
