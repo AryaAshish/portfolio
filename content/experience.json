@@ -1,0 +1,51 @@
+[
+  {
+    "company": "NetApp",
+    "role": "Member of Technical Staff 3",
+    "period": "September 2026 - Present",
+    "location": "Bengaluru",
+    "impact": [
+      "Build prototypes in technology incubation to test which ideas are worth taking further."
+    ],
+    "technologies": []
+  },
+  {
+    "company": "Velotio Technologies",
+    "role": "Senior Software Engineer",
+    "period": "July 2024 - September 2026",
+    "location": "India",
+    "impact": [
+      "Worked on the DTS Play-Fi wireless audio app and Android XR experiences."
+    ],
+    "technologies": [
+      "Android",
+      "Kotlin"
+    ]
+  },
+  {
+    "company": "Delhivery",
+    "role": "Software Developer",
+    "period": "October 2021 - July 2024",
+    "location": "India",
+    "impact": [
+      "Built offline-first warehouse workflows for picking, packing, and dispatch."
+    ],
+    "technologies": [
+      "Android",
+      "Kotlin"
+    ]
+  },
+  {
+    "company": "Alyve Health",
+    "role": "Software Developer",
+    "period": "January 2021 - October 2021",
+    "location": "India",
+    "impact": [
+      "Helped move legacy Android applications to MVVM."
+    ],
+    "technologies": [
+      "Android",
+      "MVVM"
+    ]
+  }
+]

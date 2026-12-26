@@ -1,17 +1,17 @@
 import { MetadataRoute } from 'next'
-import { db } from '@/lib/db'
+import { getWritingPosts } from '@/lib/journal-posts'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://yourdomain.com'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://musafir.codes'
 
   const routes = [
     '',
     '/about',
     '/experience',
     '/blog',
-    '/newsletter',
-    '/learn',
-    '/life',
+    '/software',
+    '/life-notes',
+    '/projects/fittrack',
     '/contact',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1 : 0.8,
   }))
 
-  const allPosts = await db.blog.getAll()
+  const allPosts = await getWritingPosts()
   const posts = allPosts
     .filter(p => p.published)
     .map((post) => ({

@@ -4,8 +4,7 @@ import './globals.css'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration'
-import { PWAInstallPrompt } from '@/components/PWAInstallPrompt'
-import { NotificationPermission } from '@/components/NotificationPermission'
+import { JournalPermissionGate } from '@/components/JournalPermissionGate'
 import { NotificationService } from '@/components/NotificationService'
 
 const inter = Inter({
@@ -31,10 +30,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Musafir | Engineer by craft. Diver by soul. Rider by heart.',
+    default: 'Musafir Codes | Ashish Aryan',
     template: '%s | Musafir',
   },
-  description: 'Android • Backend • Systems • Writing • Travel • Scuba • Motorcycles',
+  description: 'Field notes from software, life, and the details worth keeping.',
   manifest: '/manifest.json',
   icons: {
     icon: [
@@ -74,8 +73,7 @@ export default function RootLayout({
         <Navigation />
         <main className="flex-1">{children}</main>
         <Footer />
-        <PWAInstallPrompt />
-        <NotificationPermission />
+        <JournalPermissionGate />
       </body>
     </html>
   )

@@ -1,158 +1,128 @@
-import { db } from '@/lib/db'
-import { NewsletterSignup } from '@/components/NewsletterSignup'
-import { ServerMarkdownContent } from '@/components/ServerMarkdownContent'
-import { YouTubeEmbed } from '@/components/YouTubeEmbed'
-import { format } from 'date-fns'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
-import Image from 'next/image'
-import type { Metadata } from 'next'
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getWritingPost, guideSlug, isReviewedWriting } from '@/lib/journal-posts';
+import { ServerMarkdownContent } from '@/components/ServerMarkdownContent';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { YouTubeEmbed } from '@/components/YouTubeEmbed';
+import Image from 'next/image';
+import styles from '../Writing.module.css';
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+export const dynamic = 'force-dynamic';
 
-interface BlogPostPageProps {
-  params: {
-    slug: string
-  }
+interface PageProps {
+  params: { slug: string };
 }
 
-export async function generateStaticParams() {
-  try {
-    const posts = await db.blog.getAll()
-    return posts.filter(p => p.published).map((post) => ({
-      slug: post.slug,
-    }))
-  } catch (error) {
-    console.error('Error generating static params:', error)
-    return []
-  }
+async function getPost(slug: string) {
+  const post = await getWritingPost(slug);
+  if (!post) return null;
+
+  // Validate date to ensure no fake dates
+  const dateObj = new Date(post.date);
+  if (isNaN(dateObj.getTime())) return null;
+
+  return post;
 }
 
-export async function generateMetadata({
-  params,
-}: BlogPostPageProps): Promise<Metadata> {
-  try {
-    const post = await db.blog.getBySlug(params.slug)
+export async function generateMetadata({ params }: PageProps) {
+  const post = await getPost(params.slug);
+  if (!post) return {};
 
-    if (!post) {
-      return {
-        title: 'Post Not Found',
-      }
-    }
+  const isDraft = !post.published;
 
-    return {
-      title: post.title,
-      description: post.description,
-      openGraph: {
-        title: post.title,
-        description: post.description,
-        type: 'article',
-        publishedTime: post.publishedAt,
-        tags: post.tags,
-        ...(post.image && {
-          images: [
-            {
-              url: post.image,
-              width: 1200,
-              height: 630,
-              alt: post.title,
-            },
-          ],
-        }),
-      },
-    }
-  } catch (error) {
-    console.error('Error generating metadata:', error)
-    return {
-      title: 'Post Not Found',
-    }
-  }
+  return {
+    title: post.title,
+    description: post.description,
+    // Canonical only for public posts
+    ...(isDraft ? {} : {
+      alternates: { canonical: `https://musafir.codes/blog/${post.slug}` }
+    }),
+    // Drafts and unreviewed legacy archives are excluded from indexing.
+    ...(isDraft ? { robots: { index: false, follow: false } } :
+      !isReviewedWriting(post) ? { robots: { index: false, follow: true } } : {})
+  };
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  try {
-    const post = await db.blog.getBySlug(params.slug)
+export default async function BlogPostPage({ params }: PageProps) {
+  const slug = params.slug;
+  const post = await getPost(slug);
 
-    if (!post) {
-      notFound()
-    }
+  if (!post) {
+    notFound();
+  }
 
-    return (
-      <div className="min-h-screen bg-neutral-off">
-        <article className="py-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-ocean-pale/10 hover:bg-ocean-pale/20 text-ocean-deep rounded-lg font-medium transition-all mb-8 group"
-            >
-              <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to Writing
-            </Link>
+  const isDraft = !post.published;
 
-            <header className="mb-12">
-              {post.image && (
-                <div className="relative w-full h-64 md:h-96 mb-8 rounded-xl overflow-hidden bg-ocean-pale/10">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                    priority
-                    unoptimized={post.image.includes('supabase.co')}
-                  />
-                </div>
-              )}
-              <div className="mb-4">
-                <span className="text-sm font-semibold text-teal-base uppercase tracking-wide">
-                  {post.category}
-                </span>
-                <span className="text-sm text-ocean-light mx-2">•</span>
-                <span className="text-sm text-ocean-light">
-                  {format(new Date(post.publishedAt), 'MMM d, yyyy')}
-                </span>
-                <span className="text-sm text-ocean-light mx-2">•</span>
-                <span className="text-sm text-ocean-light">{post.readingTime} min read</span>
-              </div>
-              <h1 className="font-serif text-4xl md:text-5xl text-ocean-deep mb-4">
-                {post.title}
-              </h1>
-              <p className="text-xl text-ocean-base mb-6">{post.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 bg-ocean-pale/20 text-ocean-base rounded text-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              {post.videoUrl && (
-                <div className="mt-8">
-                  <YouTubeEmbed videoId={post.videoUrl} title={post.title} />
-                </div>
-              )}
-            </header>
+  return (
+    <article className={styles.article}>
+      <header>
+        <Link href="/blog" className={styles.backLink}>All writing</Link>
+        <h1>{post.title}</h1>
+        {post.description && <p className={styles.subtitle}>{post.description}</p>}
+        <div className={styles.meta}>
+          <Link href="/about">Ashish Aryan</Link>
+          {isDraft && <span className={styles.badge}>Draft preview</span>}
+          {!isDraft && <span className={styles.badge}>{post.kind === 'archive' ? (post.slug === guideSlug ? 'Archive · editorial note' : 'Historical · unreviewed') : (post.status ?? 'Published')}</span>}
+          {post.kind === 'paper' && <span>Paper</span>}
+          <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
+          {post.readingTime > 0 && (
+            <span>
+              {Math.max(1, Math.round(post.readingTime))} min read
+            </span>
+          )}
+        </div>
+      </header>
 
-            <div className="bg-neutral-white rounded-xl p-8 md:p-12 shadow-lg">
-              <ServerMarkdownContent content={post.content} />
-            </div>
-          </div>
-        </article>
-
-        <section className="py-20 bg-gradient-to-br from-ocean-dark to-ocean-base">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <NewsletterSignup source={`blog-${post.slug}`} />
-          </div>
-        </section>
+      {(post.pdf || post.code) && (
+        <ul className={styles.resources} aria-label="Paper resources">
+          {post.pdf && <li><a href={post.pdf}>Read PDF</a></li>}
+          {post.code && <li><a href={post.code}>View code</a></li>}
+        </ul>
+      )}
+      {post.image && <div className={styles.media}><Image src={post.image} alt={post.title} width={1200} height={630} unoptimized={post.image.includes('supabase.co')} /></div>}
+      {post.kind === 'archive' && (
+        <aside className={styles.prose} aria-label="Editorial note">
+          {post.slug === guideSlug ? (
+            <>
+              <h2>Archive note · December 2026</h2>
+              <p>This guide was written in 2025. Do not run persistence, network calls or database transactions in <code>onPause</code>; persist user data at an appropriate point and delegate blocking I/O off the main thread. A <code>viewModelScope.launch</code> uses the main dispatcher by default and belongs to the ViewModel; the repository should provide main-safe suspend functions. Rotation normally recreates the Activity unless the app handles the configuration change itself. A ViewModel survives configuration changes, not process death; use saved state for small UI state and durable storage for application data. Code snippets are illustrative rather than a drop-in implementation; avoid retaining Activity references globally.</p>
+              <p>Current Android documentation: <a href="https://developer.android.com/guide/components/activities/activity-lifecycle">Activity lifecycle</a>, <a href="https://developer.android.com/kotlin/coroutines/coroutines-best-practices">coroutine best practices</a>, and <a href="https://developer.android.com/topic/libraries/architecture/viewmodel">ViewModel</a>.</p>
+            </>
+          ) : (
+            <p><strong>Historical note.</strong> This older article is retained at its original address. It has not been reviewed for accuracy or completeness against current guidance.</p>
+          )}
+        </aside>
+      )}
+      <div className={styles.prose}>
+        {post.kind === 'archive' ? (
+          <ServerMarkdownContent content={post.content.replace(/^\s*#\s+([^\n]+)\n/, (line, title) => title.trim() === post.title.trim() ? '' : line)} />
+        ) : (
+          <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]} components={{
+            h1: ({ children }) => String(children).trim() === post.title.trim() ? null : <h2>{children}</h2>,
+            pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
+            table: ({ children }) => <div className={styles.tableScroll} role="region" aria-label="Scrollable article table" tabIndex={0}><table>{children}</table></div>,
+          }}>
+            {post.content}
+          </ReactMarkdown>
+        )}
       </div>
-    )
-  } catch (error) {
-    console.error('Error rendering blog post:', error)
-    notFound()
-  }
-}
 
+      {/* Optional Media Handling */}
+      {post.videoUrl && (
+        <div className={styles.media}>
+          <YouTubeEmbed videoId={post.videoUrl.split('v=')[1]?.split('&')[0] || post.videoUrl} title={post.title} />
+        </div>
+      )}
+
+      {/* Tags */}
+      {post.tags && post.tags.length > 0 && (
+        <footer className={styles.tags}>
+          {post.tags.map(tag => (
+            <span key={tag} className={styles.tag}>{tag}</span>
+          ))}
+        </footer>
+      )}
+    </article>
+  );
+}
