@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  verification: { google: 'KgNP1oNogubLD7qdrrNXPwGIMuCn-zoM3mqmxhBBoAY' },
+  verification: { google: 'KgNP1oNogubLD7qdrrNXPwGIMuCn-zoM3mqmxhBBoAY', other: { 'msvalidate.01': '36C39A91F69745AA97C76B9EB7D6D6BC' } },
   title: {
     default: 'Musafir Codes | Ashish Aryan',
     template: '%s | Musafir',
