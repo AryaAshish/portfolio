@@ -40,6 +40,7 @@ export default async function BlogPage() {
               <li key={post.slug} className={styles.item}>
                 <Link href={`/blog/${post.slug}`} className={styles.link}>
                   <span className={styles.title}>{post.title}</span>
+                  {post.description && <span className={styles.itemDescription}>{post.description}</span>}
                   {!post.published && <span className={styles.badge}>Draft preview</span>}
                   {post.published && post.status && <span className={styles.badge}>{post.status}</span>}
                   <time className={styles.date} dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
@@ -63,6 +64,7 @@ export default async function BlogPage() {
               <li key={post.slug} className={styles.item}>
                 <Link href={`/blog/${post.slug}`} className={styles.link}>
                   <span className={styles.title}>{post.title}</span>
+                  {post.description && <span className={styles.itemDescription}>{post.description}</span>}
                   {!post.published && <span className={styles.badge}>Draft preview</span>}
                   {post.published && post.status && <span className={styles.badge}>{post.status}</span>}
                   <time className={styles.date} dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getWritingPost, guideSlug, isReviewedWriting } from '@/lib/journal-posts';
+import type { Metadata } from 'next';
+import { publicArticleMetadata, publicArticleSchema, serializeJsonLd } from '@/lib/public-search';
 import { ServerMarkdownContent } from '@/components/ServerMarkdownContent';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -25,7 +27,7 @@ async function getPost(slug: string) {
   return post;
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const post = await getPost(params.slug);
   if (!post) return {};
 
@@ -38,6 +40,7 @@ export async function generateMetadata({ params }: PageProps) {
     ...(isDraft ? {} : {
       alternates: { canonical: `https://musafir.codes/blog/${post.slug}` }
     }),
+    ...publicArticleMetadata(post),
     // Drafts and all legacy archives are excluded from indexing.
     ...(isDraft ? { robots: { index: false, follow: false } } :
       !isReviewedWriting(post) ? { robots: { index: false, follow: true } } : {})
@@ -53,9 +56,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   const isDraft = !post.published;
+  const schema = publicArticleSchema(post);
 
   return (
     <article className={styles.article}>
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />}
       <header>
         <Link href="/blog" className={styles.backLink}>All writing</Link>
         <h1>{post.title}</h1>

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { SITE_URL } from '@/lib/public-search'
 import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import { Navigation } from '@/components/Navigation'
@@ -29,6 +30,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  verification: { google: 'KgNP1oNogubLD7qdrrNXPwGIMuCn-zoM3mqmxhBBoAY' },
   title: {
     default: 'Musafir Codes | Ashish Aryan',
     template: '%s | Musafir',

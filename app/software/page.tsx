@@ -37,6 +37,12 @@ export default function SoftwarePage() {
           <h2>Technical writing</h2>
           <p>Notes on the questions behind my work, the experiments I run, and what the evidence tells me.</p>
           <Link href="/blog">Explore the writing</Link>
+          <h3 id="ai-agents">AI agents, evaluation and context retrieval</h3>
+          <p>Two experiments about the difference between a passing check and a verified result, and between faster retrieval and faster task completion.</p>
+          <ul className={styles.researchLinks}>
+            <li><Link href="/blog/who-tests-the-tests">Who tests the tests?</Link> Independent verification for AI-written code and tests.</li>
+            <li><Link href="/blog/a-faster-lookup-doesnt-prove-a-faster-agent">A faster lookup doesn’t prove a faster agent</Link> Measuring retrieval and end-to-end agent performance separately.</li>
+          </ul>
         </section>
         <aside className={styles.entry} id="life-notes">
           <h2>Away from the keyboard</h2>

@@ -67,3 +67,6 @@
 @media print { .chapter { color:#171614; padding:0; font-size:11pt; } .chapter a { color:#171614; } }
 .related { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
 .related a { min-height:44px; display:inline-flex; align-items:center; }
+
+.researchLinks { list-style: disc; padding-inline-start: 1.3rem; margin: .65rem 0; }
+.researchLinks li { margin-block: .55rem; }
