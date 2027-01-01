@@ -25,9 +25,10 @@ export default async function BlogPage() {
   return (
     <div className={styles.container}>
       <header>
-        <Link href="/software" className={styles.eyebrow}>Software</Link>
+        <p className={styles.eyebrow}>Software</p>
         <h1>Writing</h1>
         <p className={styles.subtitle}>{copy.writingDeck}</p>
+        <Link href="#projects" className={styles.eyebrow}>Explore projects ↓</Link>
       </header>
 
       {posts.length === 0 && <p>Nothing published here yet.</p>}
@@ -79,8 +80,23 @@ export default async function BlogPage() {
           </ul>
         </section>
       )}
-
-
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul className={styles.list}>
+          <li id="agent-wizard" className={styles.item}>
+            <Link href="https://github.com/AryaAshish/agent-wizard" className={styles.link} target="_blank" rel="noopener noreferrer">
+              <span className={styles.title}>Agent Wizard ↗</span>
+              <span className={styles.itemDescription}>Install shared agent skills from Git, pin revisions, and detect configuration drift.</span>
+            </Link>
+          </li>
+          <li id="fittrack" className={styles.item}>
+            <Link href="/projects/fittrack" className={styles.link}>
+              <span className={styles.title}>FitTrack</span>
+              <span className={styles.itemDescription}>A workout journal that keeps training plans alongside actual sessions.</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }
