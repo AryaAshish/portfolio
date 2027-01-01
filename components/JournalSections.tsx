@@ -10,7 +10,7 @@ export function JournalSections() {
         <div>
           <span id="writing" />
           <p>{copy.homeWork}</p>
-          <Link href="/software#agent-wizard">See how Agent Wizard works</Link>
+          <Link href="/blog#agent-wizard">See how Agent Wizard works</Link>
           <Link href="/blog">Browse the writing</Link>
         </div>
       </section>
