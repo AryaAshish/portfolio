@@ -38,7 +38,7 @@ return (
     <p className="text-stone-600">The planner and training log capture the split, exercises and sessions.</p>
   </section>
 
-  <a href="/software#fittrack">Back to Software</a>
+  <a href="/blog#fittrack">Back to Writing</a>
 </article>
   </JournalPageShell>
 );
