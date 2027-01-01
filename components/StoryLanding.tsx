@@ -32,7 +32,7 @@ export function StoryLanding() {
           <header>
             <a href="/" aria-label="Musafir Codes home">musafir.codes</a>
             <nav aria-label="Journal">
-              <a href="/software">Software</a>
+              <a href="/blog">Software</a>
               <a href="/life-notes">Life</a>
               <a href="/about">About</a>
             </nav>
@@ -43,7 +43,7 @@ export function StoryLanding() {
             <p>I keep notes on the things I build and the details I’d miss if I went straight to the end.</p>
             <div>
               <a href="/life-notes">Explore the field notes</a>
-              <a href="/software">Explore software</a>
+              <a href="/blog">Explore software</a>
             </div>
           </div>
         </section>
