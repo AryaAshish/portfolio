@@ -94,7 +94,8 @@ describe('public citation metadata', () => {
   it('serves a public-only sitemap without fabricated modification timestamps', async () => {
     const { default: sitemap } = await import('@/app/sitemap');
     const urls = await sitemap();
-    expect(urls).toHaveLength(9);
+    expect(urls).toHaveLength(10);
+    expect(urls).toContainEqual({ url: `${SITE_URL}/ai-radar` });
     expect(urls).toContainEqual({ url: `${SITE_URL}/blog/test-article` });
     expect(new Set(urls.map(entry => entry.url)).size).toBe(urls.length);
     expect(urls.every(entry => entry.url.startsWith(SITE_URL) && !entry.lastModified)).toBe(true);
@@ -107,6 +108,7 @@ describe('public citation metadata', () => {
     expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
     const text = await response.text();
     expect(text).toContain('# Musafir Codes');
+    expect(text).toContain(`${SITE_URL}/ai-radar`);
     expect(text).toContain(`${SITE_URL}/blog/test-article`);
     expect(text).not.toMatch(/PRIVATE-DRAFT-SENTINEL|ARCHIVE-SENTINEL|private-draft|old-unreviewed|private-path/);
   });

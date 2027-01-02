@@ -33,6 +33,7 @@ export function StoryLanding() {
             <a href="/" aria-label="Musafir Codes home">musafir.codes</a>
             <nav aria-label="Journal">
               <a href="/blog">Software</a>
+              <a href="/ai-radar">AI Radar</a>
               <a href="/life-notes">Life</a>
               <a href="/about">About</a>
             </nav>

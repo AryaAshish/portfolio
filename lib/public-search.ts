@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { WritingPost } from '@/lib/journal-posts';
+import { editions } from '@/app/ai-radar/editions';
+import { dailyEditionPath } from '@/app/ai-radar/periods';
 
 // All search and citation metadata refers to the public canonical site, never a preview.
 export const SITE_URL = 'https://musafir.codes';
@@ -21,6 +23,7 @@ export const PUBLIC_PAGES = [
   { path: '/about', title: 'About Ashish Aryan', description: 'About the author.' },
   { path: '/experience', title: 'Career history', description: 'Public engineering experience.' },
   { path: '/blog', title: 'Writing', description: 'Reviewed technical articles and papers.' },
+  { path: '/ai-radar', title: 'AI Radar', description: 'Source-backed daily AI engineering updates and a dated archive.' },
   { path: '/software', title: 'Software', description: 'Engineering projects and technical writing.' },
   { path: '/life-notes', title: 'Life notes', description: 'Public field notes and poetry.' },
   { path: '/projects/fittrack', title: 'FitTrack', description: 'Public overview of the FitTrack project.' },
@@ -29,6 +32,11 @@ export const PUBLIC_PAGES = [
 
 export function canonicalUrl(path: string): string {
   return new URL(path, SITE_URL).href;
+}
+
+export function radarArchivePaths(): string[] {
+  const dates = [...new Set(editions.map(edition=>edition.date))].sort().reverse();
+  return dates.slice(1).map(dailyEditionPath);
 }
 
 export function articleUrl(post: Pick<WritingPost, 'slug'>): string {
@@ -130,6 +138,7 @@ function markdownText(value: string): string {
 // Optional llms.txt discovery aid, not a special ranking mechanism or training permission.
 export function renderLlmsTxt(posts: readonly WritingPost[]): string {
   const pageLines = PUBLIC_PAGES.map(page => `- [${page.title}](${canonicalUrl(page.path)}): ${page.description}`);
+  const radarLines = radarArchivePaths().map(path=>`- [AI Radar · ${path.split('=')[1]}](${canonicalUrl(path)})`);
   const articleLines = getPublicSearchPosts(posts).map(post => {
     const description = markdownText(post.description);
     return `- [${markdownText(post.title)}](${articleUrl(post)})${description ? `: ${description}` : ''}`;
@@ -145,6 +154,7 @@ export function renderLlmsTxt(posts: readonly WritingPost[]): string {
     '',
     ...articleLines,
     '',
+    ...(radarLines.length ? ['## AI Radar archive', '', ...radarLines, ''] : []),
     '## Other public pages',
     '',
     ...pageLines,

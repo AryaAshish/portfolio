@@ -31,6 +31,16 @@ export default async function BlogPage() {
         <Link href="#projects" className={styles.eyebrow}>Explore projects ↓</Link>
       </header>
 
+      <section aria-labelledby="radar-heading">
+        <h2 id="radar-heading">AI Radar</h2>
+        <ul className={styles.list}><li className={styles.item}>
+          <Link href="/ai-radar" className={styles.link}>
+            <span className={styles.title}>The daily signal ↗</span>
+            <span className={styles.itemDescription}>A source-backed brief on AI engineering, with daily, weekly and monthly reading views.</span>
+          </Link>
+        </li></ul>
+      </section>
+
       {posts.length === 0 && <p>Nothing published here yet.</p>}
 
       {papers.length > 0 && (
