@@ -40,11 +40,10 @@ function PeriodDigest({ group }: { group: Edition[] }) {
   const seen = new Set<string>();
   return <>{group.map(issue => {
     const stories = issue.stories.filter(story=>{const key=story.url+' '+story.title; if(seen.has(key))return false;seen.add(key);return true;});
-    if(!stories.length)return null;
     return <section className={styles.digestDay} key={issue.date} id={'edition-'+issue.date}>
       <div className={styles.digestHeading}><time dateTime={issue.date}>{formatDate(issue.date)}</time><Link href={periodLink('day',issue.date)}>Read full daily edition ↗</Link></div>
       <h2>{issue.theme}</h2>
-      <ol>{stories.map(story=><li key={story.url+story.title}><p className={styles.category}>{story.category}</p><h3>{story.title}</h3><p>{story.change}</p><a className={styles.source} href={story.url} target="_blank" rel="noreferrer">{story.source} ↗</a></li>)}</ol>
+      {stories.length ? <ol>{stories.map((story,index)=><li key={story.url+story.title+index}><p className={styles.category}>{story.category}</p><h3>{story.title}</h3><p>{story.change}</p><a className={styles.source} href={story.url} target="_blank" rel="noreferrer">{story.source} ↗</a></li>)}</ol> : <p>No additional distinct signals in this recap; read the full edition.</p>}
     </section>
   })}</>;
 }
@@ -72,10 +71,10 @@ export default function RadarPage({ searchParams }: { searchParams: Search }) {
     </div>
     <div className={styles.editionLayout}>
       <aside className={styles.sidebar}><span className={styles.label}>{view==='day'?'In this edition':'Available editions'}</span>
-      {view==='day'?<ol>{edition.stories.map((story,i)=><li key={story.url}><a href={'#story-'+(i+1)}><span>{String(i+1).padStart(2,'0')}</span>{story.category}</a></li>)}</ol>:<ol>{group.map(issue=><li key={issue.date}><a href={'#edition-'+issue.date}>{formatDate(issue.date)}</a></li>)}</ol>}
+      {view==='day'?<ol>{edition.stories.map((story,i)=><li key={story.url+story.title+i}><a href={'#story-'+(i+1)}><span>{String(i+1).padStart(2,'0')}</span>{story.category}</a></li>)}</ol>:<ol>{group.map(issue=><li key={issue.date}><a href={'#edition-'+issue.date}>{formatDate(issue.date)}</a></li>)}</ol>}
       <p>Sources first.<br/>Opinion clearly marked.</p><a href="#archive" className={styles.archiveJump}>Browse dated editions ↘</a></aside>
       <div className={styles.editorial}>
-      {view==='day'?<><header className={styles.issueIntro}><p className={styles.kicker}>The {dateLabel} brief</p><h2>{edition.theme}</h2><p>{edition.summary}</p></header>{edition.stories.map((story,index)=><StoryRow key={story.url} story={story} index={index}/>)}</>:<>
+      {view==='day'?<><header className={styles.issueIntro}><p className={styles.kicker}>The {dateLabel} brief</p><h2>{edition.theme}</h2><p>{edition.summary}</p></header>{edition.stories.map((story,index)=><StoryRow key={story.url+story.title+index} story={story} index={index}/>)}</>:<>
         <header className={styles.issueIntro}><p className={styles.kicker}>{view==='week'?'The weekly reading list':'The monthly reading list'}</p><h2>{view==='week'?'The week in AI.':'The month in AI.'}</h2><p>{signals} distinct signals from {group.length} published {group.length===1?'edition':'editions'}. Read a concise recap here, or open the full daily brief for editorial analysis.</p><div className={styles.coverage}><span className={styles.label}>Observed coverage</span><p>{coveredDates}</p><small>Selected period: {weekLabel}. This is a reading list of published editions, not a claim of complete industry coverage.</small></div></header>
         <PeriodDigest group={group}/></>}
       </div>
