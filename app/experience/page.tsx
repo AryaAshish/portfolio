@@ -1,16 +1,22 @@
 import styles from '@/components/PublicChapters.module.css';
 import Link from 'next/link';
 import roles from '@/content/experience.json';
+import { AUTHOR, canonicalUrl, serializeJsonLd } from '@/lib/public-search';
 
 export const metadata = {
-  "title": "Career history",
-  "description": "A short chronology of Ashish Aryan's software work."
+  title: { absolute: "Ashish Aryan — Career history | Musafir Codes" },
+  description: "Ashish Aryan is a software engineer in technology incubation at NetApp (September 2026–present), with prior work in Go backend services, event-driven systems, web applications and Android/mobile products.",
+  alternates: { canonical: canonicalUrl('/experience') },
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
 };
 
 export default function CareerHistory() {
   return (
     <div className={styles.chapter}>
-      <header className={styles.heading}><small>About / Chronology</small><h1>Career history</h1><p>Where I’ve worked and what I did there.</p></header>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+        '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl('/experience'), url: canonicalUrl('/experience'), name: 'Ashish Aryan — Career history', about: AUTHOR,
+      }) }} />
+      <header className={styles.heading}><small>About / Chronology</small><h1>Career history</h1><p>I’m Ashish Aryan, a software engineer currently in technology incubation at NetApp in Bengaluru, where I joined in September 2026. Previously, I worked across Go backend services, event-driven systems, web applications and Android/mobile products.</p><p>My independent writing and experiments explore AI engineering, agent systems, backend engineering, storage and distributed systems. <Link href="/blog">Read the public work on Musafir Codes.</Link></p></header>
 
       <nav className="mb-12 border-b border-stone-300 pb-4">
         <Link href="/about" className="inline-block text-sm uppercase tracking-widest text-stone-600 hover:text-stone-900 underline decoration-stone-400 underline-offset-4">Back to About</Link>

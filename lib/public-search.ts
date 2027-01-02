@@ -6,22 +6,31 @@ import { dailyEditionPath } from '@/app/ai-radar/periods';
 // All search and citation metadata refers to the public canonical site, never a preview.
 export const SITE_URL = 'https://musafir.codes';
 export const ABOUT_URL = `${SITE_URL}/about`;
+export const AUTHOR_PROFILES = [
+  { label: 'GitHub', url: 'https://github.com/AryaAshish' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aryanashish/' },
+  { label: 'X', url: 'https://x.com/theashisharyan' },
+  { label: 'Instagram', url: 'https://www.instagram.com/musafir.codes/' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@musafir.codes.ashish' },
+  { label: 'Medium', url: 'https://medium.com/@aryan971998' },
+  { label: 'LeetCode', url: 'https://leetcode.com/u/aryanAshish/' },
+] as const;
 export const AUTHOR = {
   '@type': 'Person',
   '@id': `${ABOUT_URL}#ashish-aryan`,
   name: 'Ashish Aryan',
+  alternateName: 'Ashish Aryan Pandey',
   url: ABOUT_URL,
-  sameAs: [
-    'https://github.com/AryaAshish',
-    'https://www.linkedin.com/in/aryanashish/',
-    'https://x.com/theashisharyan',
-  ],
+  description: 'Software engineer in technology incubation at NetApp and writer of Musafir Codes. Independent interests include AI engineering, agent systems, backend engineering, storage and distributed systems.',
+  jobTitle: 'Member of Technical Staff 3',
+  worksFor: { '@type': 'Organization', name: 'NetApp' },
+  sameAs: AUTHOR_PROFILES.map(profile => profile.url),
 } as const;
 
 export const PUBLIC_PAGES = [
   { path: '/', title: 'Musafir Codes', description: 'Software, field notes and writing by Ashish Aryan.' },
-  { path: '/about', title: 'About Ashish Aryan', description: 'About the author.' },
-  { path: '/experience', title: 'Career history', description: 'Public engineering experience.' },
+  { path: '/about', title: 'About Ashish Aryan', description: 'Software engineer in technology incubation at NetApp, independent AI engineering writing, projects and field notes.' },
+  { path: '/experience', title: 'Career history', description: 'Career chronology: NetApp since September 2026, prior Go backend services, event-driven systems, web applications and Android/mobile products.' },
   { path: '/blog', title: 'Writing', description: 'Reviewed technical articles and papers.' },
   { path: '/ai-radar', title: 'AI Radar', description: 'Source-backed daily AI engineering updates and a dated archive.' },
   { path: '/software', title: 'Software', description: 'Engineering projects and technical writing.' },

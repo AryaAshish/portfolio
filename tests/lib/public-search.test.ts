@@ -3,6 +3,7 @@ import type { WritingPost } from '@/lib/journal-posts';
 import {
   ABOUT_URL,
   AUTHOR,
+  AUTHOR_PROFILES,
   SITE_URL,
   authorProfileSchema,
   getPublicSearchPosts,
@@ -55,6 +56,28 @@ describe('public citation metadata', () => {
       openGraph: { type: 'article', url: `${SITE_URL}/blog/test-article`, publishedTime: '2026-12-26' },
       twitter: { card: 'summary' },
     });
+  });
+
+  it('links the canonical person consistently to the verified public profiles', () => {
+    const urls = [
+      'https://github.com/AryaAshish',
+      'https://www.linkedin.com/in/aryanashish/',
+      'https://x.com/theashisharyan',
+      'https://www.instagram.com/musafir.codes/',
+      'https://www.youtube.com/@musafir.codes.ashish',
+      'https://medium.com/@aryan971998',
+      'https://leetcode.com/u/aryanAshish/',
+    ];
+    expect(AUTHOR_PROFILES.map(profile => profile.url)).toEqual(urls);
+    expect(authorProfileSchema().mainEntity).toMatchObject({
+      '@id': 'https://musafir.codes/about#ashish-aryan',
+      name: 'Ashish Aryan',
+      alternateName: 'Ashish Aryan Pandey',
+      sameAs: urls,
+      jobTitle: 'Member of Technical Staff 3',
+      worksFor: { name: 'NetApp' },
+    });
+    expect(publicArticleSchema(sample)?.author).toEqual(authorProfileSchema().mainEntity);
   });
 
   it('labels papers as articles without suggesting peer review', () => {
