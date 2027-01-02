@@ -390,3 +390,30 @@
   color: #50483f;
   overflow-wrap: anywhere;
 }
+
+/* Prose-heavy rows become readable cards on phones; comparisons retain columns. */
+.article .tableLabel { display: none; }
+@media (max-width: 600px) {
+  .article .tableScroll { max-width: 100%; }
+  .article .tableScroll table { min-width: max(100%, 36rem); }
+  .article .tableScroll th, .article .tableScroll td {
+    min-width: 8rem;
+    padding: .75rem;
+    overflow-wrap: break-word;
+  }
+  .article .tableStack table { min-width: 0; display: block; position: relative; }
+  .article .tableStack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .article .tableStack tbody, .article .tableStack tr, .article .tableStack td { display: block; }
+  .article .tableStack tbody tr { padding: .5rem .85rem; border-bottom: 1px solid #d4d0c7; }
+  .article .tableStack tbody tr:last-child { border-bottom: 0; }
+  .article .tableStack td { min-width: 0; padding: .45rem 0; border: 0; text-align: left !important; line-height: 1.55; }
+  .article .tableStack td:first-child { font-weight: 600; }
+  .article .tableStack .tableLabel { display: block; font-size: .75rem; font-weight: 600; color: #655849; margin-bottom: .15rem; }
+}
