@@ -259,11 +259,18 @@ function getDefaultAboutTimeline(): AboutTimelineEvent[] {
       icon: '🚀'
     },
     {
-      year: '2024 - Present',
+      year: 'July 2024 - September 2026',
       title: 'Velotio Technologies - Pushing Boundaries',
-      description: 'Working on cutting-edge audio technology, building the DTS Play-Fi App that delivers premium wireless audio experiences across 17+ languages. Leading development of spatial computing applications for Android XR devices.',
+      description: 'Worked across Go backend services, Kotlin/Android and React/TypeScript web applications, including enterprise mobile and XR products.',
       type: 'career',
       icon: '🎵'
+    },
+    {
+      year: 'September 2026 - Present',
+      title: 'NetApp - Technology Incubation',
+      description: 'Build prototypes in technology incubation to test which ideas are worth taking further.',
+      type: 'career',
+      icon: '💼'
     },
     {
       year: 'Ongoing',

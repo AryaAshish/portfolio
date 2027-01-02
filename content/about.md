@@ -1,6 +1,6 @@
 # Personal Journey
 
-I'm Ashish Aryan, a Senior software Engineer based in Bengaluru, India. I build scalable mobile applications and backend systems that solve real-world problems.
+I'm Ashish Aryan, a software engineer in technology incubation at NetApp (Member of Technical Staff 3) since September 2026, based in Bengaluru, India. Previously, I worked across Go backend services, event-driven systems, web applications and Android/mobile products. My independent interests include AI engineering, agent systems, backend engineering, storage and distributed systems.
 
 ## Early Days
 
@@ -10,7 +10,9 @@ I graduated with a B.Tech in Computer Science & Engineering from College of Tech
 
 My career has been a journey of continuous learning and impact:
 
-**At Velotio Technologies** (2024 - Present), I'm working on cutting-edge audio technology, building the DTS Play-Fi App that delivers premium wireless audio experiences across 17+ languages. I've also led development of spatial computing applications for Android XR devices, pushing the boundaries of what's possible on mobile platforms.
+**At NetApp** (September 2026 - Present), I build prototypes in technology incubation to test which ideas are worth taking further.
+
+**At Velotio Technologies** (July 2024 - September 2026), I worked across Go backend services, Kotlin/Android and React/TypeScript web applications, including enterprise mobile and XR products.
 
 **At Delhivery** (2021 - 2024), I transformed internal tools into public-facing marketplaces, architected multi-app systems with offline-first capabilities, and built reusable component libraries that accelerated development across teams. Working closely with backend teams, I contributed to Go microservices and event-driven architectures that handle high-volume logistics workflows.
 
