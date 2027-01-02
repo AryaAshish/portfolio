@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 import { YouTubeEmbed } from '@/components/YouTubeEmbed';
 import Image from 'next/image';
 import styles from '../Writing.module.css';
+import { ArticleTable } from '../ArticleTable';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,7 +107,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]} components={{
             h1: ({ children }) => String(children).trim() === post.title.trim() ? null : <h2>{children}</h2>,
             pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
-            table: ({ children }) => <div className={styles.tableScroll} role="region" aria-label="Scrollable article table" tabIndex={0}><table>{children}</table></div>,
+            table: ArticleTable,
           }}>
             {post.content}
           </ReactMarkdown>
