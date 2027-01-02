@@ -42,3 +42,5 @@
 .footer a { display:inline-flex; align-items:center; min-height:44px; color:#743a27; text-decoration:underline; text-underline-offset:.2em; }
 .footer a:focus-visible { outline:2px solid #873e25; outline-offset:2px; }
 @media print { .footer, .nav { display: none !important; } }
+
+@media (max-width: 420px) { .nav { column-gap: .85rem; row-gap: 0; } }

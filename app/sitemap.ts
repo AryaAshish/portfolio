@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getWritingPosts } from '@/lib/journal-posts';
-import { articleUrl, canonicalUrl, getPublicSearchPosts, PUBLIC_PAGES } from '@/lib/public-search';
+import { articleUrl, canonicalUrl, getPublicSearchPosts, PUBLIC_PAGES, radarArchivePaths } from '@/lib/public-search';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = PUBLIC_PAGES.map(page => ({
@@ -14,5 +14,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Omit lastmod rather than assert that an edited article has never changed.
   }));
 
-  return [...routes, ...posts];
+  return [...routes, ...posts, ...radarArchivePaths().map(path => ({ url: canonicalUrl(path) }))];
 }
